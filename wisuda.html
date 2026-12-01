@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <script>try{if(localStorage.getItem('merdeka_theme_v1')==='1')document.documentElement.setAttribute('data-theme','merdeka');}catch(e){}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <title>Syarat Wisuda – FMIPA Untan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Lora:ital,wght@0,400;0,600&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/png" href="/assets/images/logologin.png">
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <link rel="stylesheet" href="css/header.css"/>
+  <link rel="stylesheet" href="css/footer.css"/>
+  <link rel="stylesheet" href="css/kontak.css"/>
+  <link rel="stylesheet" href="css/popup.css"/>
+  <link rel="stylesheet" href="css/layanan-popup.css"/>
+  <link rel="stylesheet" href="css/manifest-theme.css"/>
+  <link rel="stylesheet" href="css/manifest-pages.css"/>
+<style>
+/* Layout: panggung 16:9 bergaya daftar periksa (angka besar yang terisi saat dicentang), kontrol putar di bawahnya. */
+.wsd {
+  --w-accent: var(--mf-accent, #1a2fa0);
+  --w-soft: #f6f8ff;
+  --w-line: rgba(26, 47, 160, .12);
+  --st-card: #fff;
+  --st-ink: var(--mf-ink, #0d0f1a);
+  --st-muted: #6b6f80;
+  --st-gold: var(--w-accent);
+  --st-line: rgba(26, 47, 160, .14);
+  --f-display: var(--mf-serif, 'DM Serif Display', Georgia, serif);
+  --f-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --f-mono: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: var(--f-body);
+}
+html[data-theme="merdeka"] .wsd { --w-soft: #fff6f6; --w-line: rgba(161, 13, 29, .14); --st-line: rgba(161, 13, 29, .16); }
+[hidden] { display: none !important; }
+.page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.page > * + * { margin-top: 0 !important; }
+.top .kicker { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--st-muted); }
+.top p.sub { margin-top: 14px; font-size: 16px; line-height: 1.55; color: var(--st-muted); }
+
+/* ---------- Panggung ---------- */
+.stage {
+  position: relative;
+  display: grid;
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  background: var(--w-soft);
+  color: var(--st-ink);
+  border: 1px solid var(--w-line);
+  border-radius: 18px;
+  clip-path: inset(0 round 18px);
+}
+.scene {
+  --u: 1cqw;
+  --pad: 4.4cqw;
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2.4);
+  padding: var(--pad);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.scene.on { opacity: 1; visibility: visible; pointer-events: auto; }
+
+.eyebrow { margin: 0 0 calc(var(--u) * .8); font: 500 calc(var(--u) * 1.05)/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--st-gold); }
+.stage h2 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: calc(var(--u) * 4); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: calc(var(--u) * 2); }
+.head > div:first-child { min-width: 0; }
+.pager { flex: none; display: flex; gap: calc(var(--u) * .6); padding-top: calc(var(--u) * .4); }
+.pager i { width: calc(var(--u) * 3); height: calc(var(--u) * .5); border-radius: 9px; background: var(--st-line); }
+.pager i.on { background: var(--st-gold); }
+
+/* Kartu berkas */
+.cards { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 1.5); align-content: stretch; }
+.cards.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: calc(var(--u) * 1.5);
+  align-content: start;
+  padding: calc(var(--u) * 1.7) calc(var(--u) * 1.8);
+  background: var(--st-card);
+  border: 1px solid var(--st-line);
+  border-radius: calc(var(--u) * .9);
+}
+.c3 .card { grid-template-columns: minmax(0, 1fr); row-gap: calc(var(--u) * 1); }
+.no {
+  font-family: var(--f-display); font-weight: 400; font-size: calc(var(--u) * 4.4); line-height: .9; letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--st-gold);
+  }
+.body { min-width: 0; padding-right: calc(var(--u) * 2.4); }
+.c3 .body { padding-right: 0; }
+.t { margin: 0; font-size: calc(var(--u) * 1.75); line-height: 1.3; font-weight: 500; text-wrap: pretty; }
+.lnk { display: inline-block; margin-top: calc(var(--u) * .6); font: 500 calc(var(--u) * 1.35)/1.3 var(--f-mono); color: var(--st-gold); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.bs { display: flex; flex-wrap: wrap; gap: calc(var(--u) * .6); margin-top: calc(var(--u) * .9); }
+.b { display: inline-flex; align-items: center; font-size: calc(var(--u) * 1.1); line-height: 1.3; padding: .3em .75em; border-radius: 999px; border: 1px solid var(--st-line); background: var(--w-soft); color: var(--st-ink); }
+.b-stamp { border: 1px dashed var(--st-gold); border-radius: .45em; color: var(--st-gold); font-family: var(--f-mono); font-weight: 500; }
+.b-cond { font-style: italic; color: var(--st-muted); }
+.b-copy::before { content: ""; display: inline-block; width: .65em; height: .85em; margin-right: .75em; border: 1.5px solid currentColor; border-radius: 1.5px; box-shadow: .25em -.22em 0 -.5px currentColor; }
+.b-sign::before { content: ""; display: inline-block; flex: none; width: 1em; height: .5em; margin-right: .6em; border-bottom: 1.5px solid var(--st-gold); border-radius: 0 0 60% 60%; }
+.chk { position: absolute; top: calc(var(--u) * 1.2); right: calc(var(--u) * 1.2); width: calc(var(--u) * 2.1); height: calc(var(--u) * 2.1); }
+.chk circle { fill: rgba(26, 47, 160, .06); stroke: var(--st-gold); stroke-width: 1.6; }
+.chk path { fill: none; stroke: var(--st-gold); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+/* Pembuka */
+.w-hero { display: flex; align-items: flex-end; flex-wrap: wrap; gap: calc(var(--u) * 2.4); }
+.big { min-width: 2ch; font-family: var(--f-display); font-weight: 400; font-size: calc(var(--u) * 17); line-height: .8; letter-spacing: -.01em; color: var(--st-gold); font-variant-numeric: tabular-nums; }
+.w-hero-t { min-width: 0; max-width: calc(var(--u) * 40); }
+.w-hero-t h2 { font-size: calc(var(--u) * 3.4); }
+.w-hero-t p { margin: calc(var(--u) * 1) 0 0; font-size: calc(var(--u) * 1.7); line-height: 1.4; color: var(--st-muted); }
+.tally { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: calc(var(--u) * .6); width: 100%; max-width: calc(var(--u) * 50); }
+.tally i { aspect-ratio: 1; border-radius: calc(var(--u) * .3); background: var(--st-gold); }
+.chips { list-style: none; margin: auto 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 1.6); }
+.chips li { display: grid; gap: calc(var(--u) * .3); align-content: start; padding-top: calc(var(--u) * .9); border-top: 2px solid var(--st-gold); }
+.chips b { font: 600 calc(var(--u) * 1.2)/1 var(--f-mono); color: var(--st-gold); }
+.chips span { font: 600 calc(var(--u) * 1.8)/1.15 var(--f-display); }
+.chips i { font-style: normal; font-size: calc(var(--u) * 1.2); color: var(--st-muted); }
+
+/* Penutup */
+.end { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 4cqw; align-items: center; }
+.endL { display: grid; justify-items: center; gap: calc(var(--u) * 3); }
+.stamp {
+  transform: rotate(-8deg);
+  padding: calc(var(--u) * .7) calc(var(--u) * 1.8);
+  font: 400 calc(var(--u) * 4.6)/1 var(--f-display); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--st-gold);
+  border: calc(var(--u) * .35) solid var(--st-gold);
+  border-radius: calc(var(--u) * .6);
+  outline: 1px solid var(--st-gold); outline-offset: calc(var(--u) * .45);
+}
+.tally.t5 { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: calc(var(--u) * 15); }
+.endR { min-width: 0; display: grid; gap: calc(var(--u) * 1.6); }
+.endR h2 { font-size: calc(var(--u) * 3.1); }
+.endlink { font: 500 calc(var(--u) * 1.6)/1.3 var(--f-mono); color: var(--st-gold); text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.endR .lead { margin: 0; font-size: calc(var(--u) * 1.5); color: var(--st-muted); }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 1.2); }
+.notes li { padding: calc(var(--u) * 1.1) calc(var(--u) * 1.3); background: var(--st-card); border: 1px solid var(--st-line); border-radius: calc(var(--u) * .8); font-size: calc(var(--u) * 1.35); line-height: 1.35; }
+.notes b { display: block; margin-bottom: .2em; font: 600 calc(var(--u) * 1.05)/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--st-gold); }
+
+/* Pembuka hanya berisi angka 15 */
+.scene.intro { justify-content: center; }
+.intro .big { font-size: calc(var(--u) * 20); }
+.intro .w-hero-t h2 { font-size: calc(var(--u) * 4.2); }
+
+/* Kartu bisa diklik */
+.card.has-foto { cursor: pointer; }
+.card { transition: border-color .2s ease, background-color .2s ease; }
+.card.has-foto:hover { border-color: var(--st-gold); box-shadow: 0 10px 28px rgba(26, 47, 160, .12); }
+.card:focus-visible { outline: 2px solid var(--st-gold); outline-offset: 2px; }
+.more { display: block; margin-top: calc(var(--u) * .9); font: 500 calc(var(--u) * 1.05)/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--st-gold); }
+
+/* Popup ilustrasi berkas */
+.modal {
+  position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  background: rgba(13, 15, 26, .55);
+}
+.modal-card { position: relative; width: min(720px, 100%); max-height: 100%; overflow: auto; padding: 20px; background: #fff; color: var(--st-ink); border: 1px solid var(--st-line); border-radius: 20px; box-shadow: 0 20px 60px rgba(20, 36, 127, .25); }
+.mclose { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--st-line); background: transparent; color: var(--st-ink); cursor: pointer; }
+.mclose:focus-visible, .mpts a:focus-visible { outline: 2px solid var(--st-gold); outline-offset: 2px; }
+.mno { margin: 0 0 6px; font: 600 12px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--st-gold); padding-right: 44px; }
+.modal h3 { margin: 0; padding-right: 44px; font: 400 clamp(1.35rem, 4vw, 1.65rem)/1.2 var(--f-display); letter-spacing: -.01em; text-wrap: balance; }
+.illu { margin-top: 16px; padding: 10px; border: 1px solid var(--st-line); border-radius: 10px; background: var(--w-soft); text-align: center; font-size: 14px; }
+.illu a { display: block; cursor: zoom-in; }
+.illu img { display: block; margin-inline: auto; max-width: 100%; max-height: 62vh; width: auto; height: auto; background: #fff; }
+.illu a:focus-visible { outline: 2px solid var(--st-gold); outline-offset: 2px; }
+.guide { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--st-line); }
+.illu .gj { margin: 0 0 10px; text-align: left; font-weight: 800; font-size: 14px; color: var(--st-gold); }
+.gw { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-align: left; }
+.gw img { width: 100%; border-radius: 8px; }
+.gw ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; line-height: 1.4; }
+.gw .gz { margin: 6px 0 0; text-align: center; font-size: 12px; opacity: .75; }
+.b.b-wajib { border-color: var(--st-gold); background: var(--st-gold); color: #fff; font-weight: 700; }
+.illu .zoom { display: block; margin-top: 8px; font-size: 12px; color: var(--st-muted); }
+.mpts { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.mpts li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.45; }
+.mpts li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 2px; background: var(--st-gold); }
+.mpts a { color: var(--st-gold); font: 500 13px/1.4 var(--f-mono); overflow-wrap: anywhere; }
+.mnote { margin: 14px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--st-muted); }
+.tip { margin: 0; font-size: 13px; color: var(--st-muted); }
+
+/* ---------- Animasi (hanya bila gerak diizinkan; keadaan dasar sudah lengkap) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .scene { transition: opacity .35s ease, visibility 0s linear .35s; }
+  .scene.on { transition: opacity .35s ease; }
+  .scene.on .head, .scene.on .w-hero-t, .scene.on .endR { animation: rise .55s cubic-bezier(.2, .7, .2, 1) both; }
+  .scene.on .card { animation: rise .55s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.45s + var(--i) * .45s); }
+  .scene.on .card .no { animation: fillno .35s ease both; animation-delay: calc(.85s + var(--i) * .45s); }
+  .scene.on .card .chk path { animation: draw .35s ease-out both; animation-delay: calc(.85s + var(--i) * .45s); }
+  .scene.on .tally i { animation: pop .3s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(.3s + var(--k) * .09s); }
+  .scene.on .chips li { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(1.6s + var(--k) * .18s); }
+  .scene.on .stamp { animation: stampin .5s cubic-bezier(.2, 1.3, .4, 1) both; animation-delay: .5s; }
+  .modal:not([hidden]) { animation: fadein .2s ease both; }
+  .modal:not([hidden]) .modal-card { animation: liftin .25s cubic-bezier(.2, .7, .2, 1) both; }
+  .scene.on .notes li { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(1.3s + var(--k) * .2s); }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(1.2cqw); } to { opacity: 1; transform: none; } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes liftin { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fillno { from { color: transparent; } to { color: var(--st-gold); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes stampin { from { opacity: 0; transform: rotate(-8deg) scale(1.9); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
+
+/* ---------- Kontrol ---------- */
+.bar { display: grid; gap: 4px; }
+.bar-row { display: flex; align-items: center; gap: 8px; }
+.btn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--w-line); background: #fff; color: var(--w-accent); cursor: pointer; }
+.btn.main { background: #000; color: #fff; border-color: transparent; }
+.btn:focus-visible, .seg:focus-visible, .copy:focus-visible, .linkrow a:focus-visible { outline: 2px solid var(--w-accent); outline-offset: 2px; }
+.now { margin-left: auto; min-width: 0; text-align: right; font: 500 13px/1.3 var(--f-mono); color: var(--st-muted); }
+.now b { color: var(--st-ink); font-weight: 600; }
+.segs { display: flex; gap: 6px; }
+.seg { flex: 1; height: 26px; padding: 0; border: 0; background: none; position: relative; cursor: pointer; }
+.seg::before, .seg::after { content: ""; position: absolute; left: 0; top: 11px; height: 4px; border-radius: 2px; }
+.seg::before { right: 0; background: var(--w-line); }
+.seg::after { width: calc(var(--p, 0) * 100%); background: var(--w-accent); }
+.linkrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 14px; color: var(--st-muted); }
+.linkrow a { color: var(--st-ink); font-family: var(--f-mono); font-size: 13px; overflow-wrap: anywhere; }
+.copy { font: 500 13px/1 var(--f-body); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--w-line); background: #fff; color: var(--w-accent); cursor: pointer; }
+.hint { margin: 0; font-size: 12px; color: var(--st-muted); }
+@media (hover: none) { .hint { display: none; } }
+
+/* ---------- Layar sempit: panggung berdiri 9:16 ---------- */
+@media (max-width: 640px) {
+  .stage { aspect-ratio: 9 / 17.5; }
+  .scene { --u: 3.2cqw; --pad: 5.5cqw; }
+  .stage h2 { font-size: calc(var(--u) * 3); }
+  .cards, .cards.c3 { grid-template-columns: minmax(0, 1fr); }
+  .c3 .card { grid-template-columns: auto minmax(0, 1fr); row-gap: 0; }
+  .c3 .body { padding-right: calc(var(--u) * 2.4); }
+  .card { padding: calc(var(--u) * 1.3) calc(var(--u) * 1.5); }
+  .no { font-size: calc(var(--u) * 3.6); }
+  .t { font-size: calc(var(--u) * 1.4); }
+  .b { font-size: calc(var(--u) * 1.05); }
+  .lnk { font-size: calc(var(--u) * 1.15); }
+  .more { display: none; }
+  .big { font-size: calc(var(--u) * 13); }
+  .w-hero-t h2 { font-size: calc(var(--u) * 2.6); }
+  .w-hero-t p { font-size: calc(var(--u) * 1.4); }
+  .tally { max-width: none; }
+  .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chips span { font-size: calc(var(--u) * 1.6); }
+  .end { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 3); align-items: start; justify-items: stretch; }
+  .endL { justify-items: start; }
+  .stamp { font-size: calc(var(--u) * 4); }
+  .pager i { width: calc(var(--u) * 1.8); }
+  .tally.t5 { max-width: calc(var(--u) * 14); }
+  .endR h2 { font-size: calc(var(--u) * 2.6); }
+  .endlink { font-size: calc(var(--u) * 1.2); }
+  .endR .lead, .notes li { font-size: calc(var(--u) * 1.3); }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <!-- Brand: 3 logo + garis pemisah + teks portal -->
+    <a href="index.html" class="brand">
+
+      <!-- 3 logo institusi -->
+      <div class="logo-group">
+        <img src="assets/images/logo-untan.png" alt="Logo Tut Wuri, UNTAN, Diktisaintek"/>
+      </div>
+
+      <!-- Garis pemisah -->
+      <div class="logo-divider"></div>
+
+      <!-- Nama portal -->
+      <div class="brand-text">
+        <span class="label">FMIPA Untan</span>
+        <span class="name">Akademik & Kemahasiswaan</span>
+      </div>
+
+    </a>
+
+  <div class="header-spacer"></div>
+
+<!-- Nav desktop ---------------------------------------------------------------------------------------------->
+  <nav class="main-nav">
+  <a href="index.html">Beranda</a>
+
+  <!-- INFO PENTING -->
+  <div class="nav-item dropdown">
+    <span>Info Penting ▾</span>
+    <div class="dropdown-menu">
+      <a onclick="openPopup({
+          popupType:'pdf',
+          popupUrl:'https://drive.google.com/uc?export=download&id=14HAQ4UAs_QiSS4Zg0e2M3q1CsHX7zGbX',
+          title:'Pedoman Akademik'
+          })">Pedoman Akademik</a>
+
+      <a onclick="openPopup({
+          popupType:'pdf',
+          popupUrl:'https://drive.google.com/uc?export=download&id=1Nj5W-6EBnQcuaO60JYGYFV-FdSlX4mni',
+          title:'Kalender Akademik'
+          })">Kalender Akademik</a>
+      
+      <a onclick="openPopup({
+          popupType:'pdf',
+          popupUrl:'https://drive.google.com/uc?export=download&id=1c093F5EznNhtH_48ZbrsTDRILkvxVBnM',
+          title:'Kode Etik Untan'
+          })">Kode Etik Untan</a>
+
+      <a onclick="openPopup({
+          popupType:'pdf',
+          popupUrl:'https://drive.google.com/uc?export=download&id=1iE5rlnfnTdvad4svmKDW1QyZXXh7JRkD',
+          title:'Edaran PISN'
+          })">Edaran PISN</a>
+
+      <a onclick="openPopup({
+          popupType:'pdf',
+          popupUrl:'https://drive.google.com/uc?export=download&id=10G0cmbmU1_Fjn3m1SRmLUIzJ3VEdRjK4',
+          title:'Perbaikan Data PDDIKTI'
+          })">Perbaikan Data PDDIKTI</a>
+
+      <a onclick="openPopup({
+          popupType:'pdf',
+          popupUrl:'https://drive.google.com/uc?export=download&id=1fV2sJh5zzpKd65WZ5_2XY2woL0shd-GH',
+          title:'Prosedur Pengajuan Cuti'
+          })">Prosedur Pengajuan Cuti</a>
+    </div>
+  </div>
+
+  <!-- DOWNLOAD -->
+  <div class="nav-item dropdown">
+    <span>Download ▾</span>
+    <div class="dropdown-menu">
+      <a onclick="openPopup({
+          popupType:'pdf',
+          popupUrl:'https://drive.google.com/uc?export=download&id=1mNeuaIv-AsfNzMgqRului4uO5otE6Vbg',
+          title:'Akreditasi UNTAN'
+          })">Akreditasi UNTAN</a>
+      <a href="https://docs.google.com/document/d/169F56rwXPr5oiLTEfL7Kh8nEwiko5MPz/edit" 
+      target="_blank"rel="noopener noreferrer">Draft Syarat Sidang</a>
+      <a href="https://docs.google.com/document/d/1dlmCslZWGruVDK2kxojn57SJ7F_deNbQ/edit" 
+      target="_blank"rel="noopener noreferrer">Draft Bebas Laboratorium</a>
+    </div>
+  </div>
+
+<!--Wisuda-->
+ <a href="wisuda.html" class="active">Syarat Wisuda</a>
+<!--Ceksurat-->
+ <a href="ceksurat.html">Cek Surat</a>
+<!--Kontak-->  
+  <a onclick="openKontakPopup()" style="cursor:pointer">Kontak</a>
+  <a onclick="openLayananPopup()" class="btn-cta" style="cursor:pointer">Jenis Layanan</a>
+
+  <!-- <a href="https://xandria.pduntan.id/login" target="_blank">Bioijazah</a>
+  <a href="https://satu.untan.ac.id/gate/login" target="_blank">Satu UNTAN</a> -->
+</nav>
+
+    <!-- Hamburger (mobile) -->
+    <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile nav drawer -------------------------------------------------------------------------------------->
+ <div class="mobile-nav" id="mobileNav">
+
+  <a href="index.html">Beranda</a>
+
+  <!-- INFO PENTING -->
+  <div class="mobile-dropdown">
+    <div class="mobile-title">Info Penting</div>
+
+    <a onclick="openPopup({
+      popupType:'pdf',
+      popupUrl:'https://drive.google.com/uc?export=download&id=14HAQ4UAs_QiSS4Zg0e2M3q1CsHX7zGbX',
+      title:'Pedoman Akademik'
+    })">Pedoman Akademik</a>
+
+    <a onclick="openPopup({
+      popupType:'pdf',
+      popupUrl:'https://drive.google.com/uc?export=download&id=1iCfmCHktV68lQ2HEw2C1qkhbFnbB5E71',
+      title:'Kalender Akademik'
+    })">Kalender Akademik</a>
+
+    <a onclick="openPopup({
+      popupType:'pdf',
+      popupUrl:'https://drive.google.com/uc?export=download&id=1c093F5EznNhtH_48ZbrsTDRILkvxVBnM',
+      title:'Kode Etik Untan'
+    })">Kode Etik Untan</a>
+
+    <a onclick="openPopup({
+      popupType:'pdf',
+      popupUrl:'https://drive.google.com/uc?export=download&id=1iE5rlnfnTdvad4svmKDW1QyZXXh7JRkD',
+      title:'Edaran PISN'
+    })">Edaran PISN</a>
+
+    <a onclick="openPopup({
+      popupType:'pdf',
+      popupUrl:'https://drive.google.com/uc?export=download&id=10G0cmbmU1_Fjn3m1SRmLUIzJ3VEdRjK4',
+      title:'Perbaikan Data PDDIKTI'
+    })">Perbaikan Data PDDIKTI</a>
+
+    <a onclick="openPopup({
+      popupType:'pdf',
+      popupUrl:'https://drive.google.com/uc?export=download&id=1fV2sJh5zzpKd65WZ5_2XY2woL0shd-GH',
+      title:'Prosedur Pengajuan Cuti'
+    })">Prosedur Pengajuan Cuti</a>
+
+  </div>
+
+  <!-- DOWNLOAD -->
+  <div class="mobile-dropdown">
+    <div class="mobile-title">Download</div>
+
+    <a onclick="openPopup({
+      popupType:'pdf',
+      popupUrl:'https://drive.google.com/uc?export=download&id=1mNeuaIv-AsfNzMgqRului4uO5otE6Vbg',
+      title:'Akreditasi UNTAN'
+    })">Akreditasi UNTAN</a>
+
+    <a href="https://docs.google.com/document/d/169F56rwXPr5oiLTEfL7Kh8nEwiko5MPz/edit"
+       target="_blank" rel="noopener noreferrer">
+       Draft Syarat Sidang
+    </a>
+
+    <a href="https://docs.google.com/document/d/1dlmCslZWGruVDK2kxojn57SJ7F_deNbQ/edit"
+       target="_blank" rel="noopener noreferrer">
+       Draft Bebas Laboratorium
+    </a>
+
+  </div>
+  <!-- Menu lain di mobile-->
+  <a href="wisuda.html">Syarat Wisuda</a>
+  <a href="ceksurat.html">Cek Surat</a>
+  
+  <a onclick="openKontakPopup()" style="cursor:pointer">Kontak</a>
+  <a onclick="openLayananPopup()" style="cursor:pointer">Jenis Layanan</a>
+
+  <!-- <a href="https://xandria.pduntan.id/login" target="_blank">Bioijazah</a>
+  <a href="https://satu.untan.ac.id/gate/login" target="_blank">Satu UNTAN</a> --> 
+</div>
+</header>
+
+
+
+<aside class="mf-rail" aria-label="Navigasi halaman">
+  <a class="mf-rail-cur" href="wisuda.html" aria-label="Syarat Wisuda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v5"/></svg></a>
+  <div class="mf-rail-sep"></div>
+  <a class="mf-rail-btn" data-label="Beranda" href="index.html" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></a>
+  <a class="mf-rail-btn" data-label="FAQ" href="faq.html" aria-label="FAQ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2M12 17h.01"/></svg></a>
+  <a class="mf-rail-btn" data-label="Kebijakan Privasi" href="kebijakan-privasi.html" aria-label="Kebijakan Privasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></a>
+  <button class="mf-rail-btn" data-label="Kontak" type="button" onclick="openKontakPopup()" aria-label="Kontak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></button>
+</aside>
+<main class="mf-main">
+<div class="mf-card mf-narrow" style="max-width:min(var(--mf-card-w),1120px)">
+
+<div class="page wsd">
+  <div class="top">
+    <p class="kicker">Akademik &amp; Kemahasiswaan FMIPA Untan</p>
+    <h1 class="mf-page-title">Syarat Wisuda</h1>
+    <p class="sub">Berkas pendaftaran wisuda Periode II T.A 2026/2027</p>
+  </div>
+
+  <div class="stage" id="stage" role="region" aria-label="Infografis berkas pendaftaran wisuda"></div>
+
+  <div class="bar">
+    <div class="bar-row">
+      <button class="btn main" id="play" type="button" aria-label="Jeda"></button>
+      <button class="btn" id="prev" type="button" aria-label="Adegan sebelumnya"></button>
+      <button class="btn" id="next" type="button" aria-label="Adegan berikutnya"></button>
+      <div class="now" id="now" aria-live="off"></div>
+    </div>
+    <div class="segs" id="segs"></div>
+  </div>
+
+  <div class="linkrow">
+    <span>Biodata online dari akademik:</span>
+    <a href="https://s.id/BiodataTA2-2026-2027" target="_blank" rel="noopener" id="biolink">https://s.id/BiodataTA2-2026-2027</a>
+    <button class="copy" id="copy" type="button">Salin tautan</button>
+  </div>
+  <p class="tip">Klik atau ketuk kartu bertanda “Lihat contoh” untuk melihat contoh berkasnya.</p>
+  <p class="hint">Spasi untuk putar atau jeda. Panah kiri dan kanan untuk pindah adegan.</p>
+</div>
+
+</div><!-- /.mf-card -->
+</main>
+
+<footer>
+  <!-- Floating bubbles — pure CSS, like Lens.xyz -->
+  <div class="footer-bubbles">
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+  <div class="footer-texture"></div>
+  <div class="footer-top">
+    <!-- Brand column -->
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <div class="logo-group">
+          <img src="assets/images/logologin.png" alt="Logo FMIPA UNTAN"/>
+        </div>
+        <div class="brand-text">
+          <span class="label">FMIPA Untan</span>
+          <span class="name">Akademik & Kemahasiswaan</span>
+        </div>
+      </a>
+      <p class="footer-desc">Layanan Akademik dan Kemahasiswaan<br>Fakultas MIPA Universitas Tanjungpura</p>
+    </div>
+
+ <!-- link terkait -->
+    <div class="footer-col">
+      <h5>Link Terkait</h5>
+      <ul>
+        <li><a href="https://untan.ac.id/" target="_blank" rel="noopener noreferrer">Website UNTAN</a></li>
+        <li><a href="https://mipa.untan.ac.id/" target="_blank" rel="noopener noreferrer">Website FMIPA UNTAN</a></li>
+      </ul>
+    </div>
+
+    <!-- Layanan -->
+    <div class="footer-col">
+      <h5>Layanan</h5>
+      <ul>
+        <li><a href="#" onclick="openLayananPopup(); return false;">Jenis Layanan</a></li>
+        <li><a href="https://xandria.pduntan.id/login" target="_blank" rel="noopener noreferrer">Bio Ijazah</a></li>
+        <li><a href="https://satu.untan.ac.id/gate/login" target="_blank" rel="noopener noreferrer">Satu UNTAN</a></li>
+        <li><a href="ceksurat.html">Cek Surat</a></li>
+      </ul>
+    </div>
+
+    <!-- Bantuan -->
+    <div class="footer-col">
+      <h5>Bantuan</h5>
+      <ul>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="#" onclick="openKontakPopup(); return false;">Kontak</a></li>
+        <li><a href="kebijakan-privasi.html">Kebijakan Privasi</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-divider"></div>
+
+  <div class="footer-bottom">
+    <span>© 2026 <a href="https://www.instagram.com/kaum.surya/" target="_blank" rel="noopener noreferrer">Akademik &amp; Kemahasiswaan FMIPA Untan</a></span>
+    <span class="footer-badge">✨ microsite v3.7</span>
+  </div>
+</footer>
+
+<!-- ═══ POPUP ════════════════════════════════════════ -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-inner" id="popupInner"></div>
+  <button class="popup-close" id="popupClose">✕</button>
+</div>
+
+<div class="lp-overlay" id="lp-overlay">
+  <div class="lp-modal">
+
+    <!-- Header -->
+    <div class="lp-header">
+      <div class="lp-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="2" width="6" height="4" rx="1"/>
+          <path d="M8 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2h-2"/>
+          <line x1="8" y1="10" x2="16" y2="10"/>
+          <line x1="8" y1="14" x2="16" y2="14"/>
+          <line x1="8" y1="18" x2="12" y2="18"/>
+        </svg>
+      </div>
+      <div>
+        <div class="lp-header-title">Jenis Layanan Akademik</div>
+        <div class="lp-header-sub">Pilih formulir sesuai kebutuhan</div>
+      </div>
+      <button class="lp-close" onclick="closeLayananPopup()">✕</button>
+    </div>
+
+    <!-- Search -->
+    <div class="lp-search-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="lp-search" placeholder="Cari layanan..." oninput="lpFilter(this.value)"/>
+    </div>
+
+    <!-- Daftar form -->
+    <div class="lp-list" id="lp-list"></div>
+
+    <!-- Footer -->
+    <div class="lp-footer">
+      <span id="lp-count">7 layanan tersedia</span>
+      <span class="lp-badge">Google Form</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ Popup Kontak di Header ═══════════════════════════════════ -->
+<div id="kt-overlay" class="kt-overlay">
+  <div class="kt-modal">
+    <div class="kt-header">
+      <div class="kt-header-icon">📞</div>
+      <div>
+        <div class="kt-header-title">Hubungi Kami</div>
+        <div class="kt-header-sub">Klik nama untuk chat WhatsApp</div>
+      </div>
+      <button class="kt-close" id="kt-close-btn">✕</button>
+    </div>
+    <div class="kt-list" id="kt-list"></div>
+    <div class="kt-footer">
+      <span class="kt-footer-note">
+        Aktif pada jam kerja · Senin – Jumat
+      </span>
+      <span class="kt-badge">WhatsApp</span>
+    </div>
+  </div>
+</div>
+
+<div class="modal wsd" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+      <button class="mclose" id="mclose" type="button" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <p class="mno" id="mno"></p>
+      <h3 id="mtitle"></h3>
+      <div class="illu" id="millu"></div>
+      <ul class="mpts" id="mpts"></ul>
+      <p class="mnote">Contoh berkas dengan data pribadi disamarkan. Isi dengan data kamu sendiri dan gunakan format resmi dari akademik.</p>
+    </div>
+  </div>
+
+<script src="js/theme.js"></script>
+<script src="js/kontak.js"></script>
+<script src="js/header.js"></script>
+<script src="js/popup.js"></script>
+<script src="js/layanan-popup.js"></script>
+<script>
+(function () {
+  var LINK = 'https://s.id/BiodataTA2-2026-2027';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Contoh berkas: nomor berkas -> gambar. Menambah contoh baru:
+     taruh gambarnya di assets/images/wisuda/ lalu tambahkan satu baris di sini. */
+  var FOTO = {
+    1: '01.webp',
+    2: '02.webp',
+    4: '04.webp',
+    5: '05.webp',
+    6: '06.webp',
+    7: '07.webp',
+    8: '08.webp',
+    13: '13.webp'
+  };
+  var DIR = 'assets/images/wisuda/';
+
+  /* Panduan tambahan yang tampil di atas contoh berkas (nomor berkas -> isi) */
+  var PANDUAN = {
+    1: {
+      judul: 'Standar foto ijazah (wajib)',
+      gambar: 'panduan-foto.webp',
+      alt: 'Contoh foto benar: jas, latar biru, ukuran 4x6. Contoh salah: jilbab atau baju putih, foto tidak formal, tidak berwarna, bahu, kacamata dan tindik, perempuan memakai dasi',
+      poin: ['Ukuran <b>4 × 6</b> (rasio 2:3)', 'Latar belakang <b>biru</b>', 'Resolusi <b>300 dpi</b>, minimal <b>450 × 660 px</b>',
+             'Foto formal, wajah terlihat jelas, tidak memakai kacamata atau tindik', 'Perempuan boleh memakai jilbab, tidak boleh memakai dasi']
+    }
+  };
+
+  var STEPS = [
+    { tag: 'Data online', items: [
+      { no: 1, t: 'Print tangkapan layar foto pada biodata Satu Untan', b: [['wajib', 'Foto wajib 4×6'], ['wajib', 'Latar biru']] },
+      { no: 2, t: 'Print tangkapan layar PISN pada aplikasi Bioijazah' },
+      { no: 3, t: 'Isi Form Biodata online dari akademik', link: true },
+      { no: 4, t: 'Bukti tangkapan layar telah selesai mengisi Form Biodata online' }
+    ]},
+    { tag: 'Dokumen akademik', items: [
+      { no: 5, t: 'Fotokopi Berita Acara Sidang Skripsi' },
+      { no: 6, t: 'Surat keterangan bebas biaya kuliah / UKT', b: [['sign', 'Ditandatangani Wakil Dekan Bidang Keuangan dan Umum']] },
+      { no: 7, t: 'Surat pengantar penyerahan Skripsi / Tugas Akhir' },
+      { no: 8, t: 'Bukti terbit jurnal', b: [['sign', 'Ditandatangani Wakil Dekan Bidang Akademik']] }
+    ]},
+    { tag: 'Fotokopi dan legalisir', items: [
+      { no: 9, t: 'Fotokopi ijazah SMA untuk program sarjana, atau ijazah S1 untuk program pascasarjana', b: [['plain', 'Dilegalisir'], ['copy', '2 lembar']] },
+      { no: 10, t: 'Fotokopi KTP dengan pembesaran 200%', b: [['copy', '2 lembar']] },
+      { no: 11, t: 'Fotokopi Kartu Keluarga (KK)', b: [['copy', '2 lembar']] },
+      { no: 12, t: 'Fotokopi surat cuti', b: [['cond', 'Hanya bagi yang mengambil cuti']] }
+    ]},
+    { tag: 'Pernyataan dan pembayaran', items: [
+      { no: 13, t: 'Surat pernyataan tentang pengambilan ijazah', b: [['plain', 'Buat sendiri format sesuai contoh'], ['stamp', 'Materai 10.000']] },
+      { no: 14, t: 'Bukti pembayaran toga' },
+      { no: 15, t: 'Bukti pembayaran wisuda', b: [['plain', 'Khusus prodi S2']] }
+    ]}
+  ];
+  var NOTES = [
+    ['No. 9', 'Ijazah SMA untuk sarjana, ijazah S1 untuk pascasarjana'],
+    ['No. 12', 'Surat cuti hanya bagi mahasiswa yang mengambil cuti'],
+    ['No. 13', 'Surat pernyataan bermaterai 10.000'],
+    ['No. 15', 'Bukti pembayaran wisuda khusus prodi S2']
+  ];
+
+  var LABELS = ['Pembuka'].concat(STEPS.map(function (s) { return s.tag; }), ['Ringkasan']);
+  var DUR = [6500, 8200, 8200, 8200, 7600, 9000];
+  var N = LABELS.length;
+
+  var CHECK = '<svg class="chk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M7 12.5l3.2 3.2L17 9" pathLength="1"/></svg>';
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function tally(cls) {
+    var h = '<div class="tally ' + (cls || '') + '" aria-hidden="true">';
+    for (var k = 0; k < 15; k++) h += '<i style="--k:' + k + '"></i>';
+    return h + '</div>';
+  }
+
+  function introScene() {
+    return '<section class="scene intro" aria-label="Pembuka">' +
+      '<p class="eyebrow">Wisuda · Periode II · T.A 2026/2027</p>' +
+      '<div class="w-hero"><div class="big" id="big">15</div>' +
+      '<div class="w-hero-t"><h2>Point Penting untuk pendaftaran wisuda</h2></div></div>' +
+      tally('') + '</section>';
+  }
+
+  function stepScene(s, k) {
+    var first = s.items[0].no, last = s.items[s.items.length - 1].no;
+    var pager = STEPS.map(function (_, j) { return '<i' + (j === k ? ' class="on"' : '') + '></i>'; }).join('');
+    var cards = s.items.map(function (it, i) {
+      var bs = (it.b || []).map(function (b) { return '<span class="b b-' + b[0] + '">' + b[1] + '</span>'; }).join('');
+      var link = it.link ? '<a class="lnk" href="' + LINK + '" target="_blank" rel="noopener">s.id/BiodataTA2-2026-2027</a>' : '';
+      var ada = FOTO.hasOwnProperty(it.no);
+      return '<li class="card' + (ada ? ' has-foto" role="button" tabindex="0" data-no="' + it.no : '') + '" style="--i:' + i + '"><span class="no">' + pad(it.no) + '</span>' +
+        '<div class="body"><p class="t">' + it.t + '</p>' + link + (bs ? '<div class="bs">' + bs + '</div>' : '') + (ada ? '<span class="more">Lihat contoh ›</span>' : '') + '</div>' + CHECK + '</li>';
+    }).join('');
+    return '<section class="scene step" aria-label="Tahap ' + (k + 1) + ': ' + s.tag + '">' +
+      '<div class="head"><div><p class="eyebrow">Tahap ' + (k + 1) + ' dari ' + STEPS.length + ' · Berkas ' + first + '–' + last + '</p><h2>' + s.tag + '</h2></div>' +
+      '<div class="pager" aria-hidden="true">' + pager + '</div></div>' +
+      '<ul class="cards' + (s.items.length === 3 ? ' c3' : '') + '">' + cards + '</ul></section>';
+  }
+
+  function endScene() {
+    var notes = NOTES.map(function (n, k) { return '<li style="--k:' + k + '"><b>' + n[0] + '</b>' + n[1] + '</li>'; }).join('');
+    return '<section class="scene end" aria-label="Ringkasan">' +
+      '<div class="endL"><div class="stamp">Lengkap</div>' + tally('t5') + '</div>' +
+      '<div class="endR"><div><p class="eyebrow">Ringkasan</p>' +
+      '<h2>Pendaftaran dan Penyerahan Berkas Wisuda Periode II T.A. 2026/2027</h2></div>' +
+      '<p class="lead">Isi Form Biodata online dari akademik di:</p>' +
+      '<a class="endlink" href="' + LINK + '" target="_blank" rel="noopener">' + LINK + '</a>' +
+      '<ul class="notes">' + notes + '</ul></div></section>';
+  }
+
+  var stage = document.getElementById('stage');
+  stage.innerHTML = introScene() + STEPS.map(stepScene).join('') + endScene();
+  var scenes = Array.prototype.slice.call(stage.querySelectorAll('.scene'));
+  var big = document.getElementById('big');
+
+  var segsEl = document.getElementById('segs');
+  var segs = LABELS.map(function (label, k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'seg';
+    b.setAttribute('aria-label', 'Adegan ' + (k + 1) + ': ' + label);
+    b.title = label;
+    b.addEventListener('click', function () { go(k); });
+    segsEl.appendChild(b);
+    return b;
+  });
+
+  var playBtn = document.getElementById('play');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var nowEl = document.getElementById('now');
+  var svg = function (d, extra) { return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">' + d + '</svg>'; };
+  var ICON = {
+    play: svg('<path d="M8 5v14l11-7z" fill="currentColor"/>'),
+    pause: svg('<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/>'),
+    replay: svg('<path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" fill="currentColor"/>'),
+    prev: svg('<path d="M15 5l-8 7 8 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'),
+    next: svg('<path d="M9 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>')
+  };
+  prevBtn.innerHTML = ICON.prev;
+  nextBtn.innerHTML = ICON.next;
+
+  var cur = 0, t = 0, last = 0, playing = !reduce, countId = 0;
+
+  function atEnd() { return cur === N - 1 && t >= DUR[cur]; }
+
+  function setPlayUI() {
+    var label = atEnd() ? 'Putar ulang' : (playing ? 'Jeda' : 'Putar');
+    playBtn.innerHTML = atEnd() ? ICON.replay : (playing ? ICON.pause : ICON.play);
+    playBtn.setAttribute('aria-label', label);
+    playBtn.title = label;
+  }
+  function setSegs() {
+    for (var k = 0; k < N; k++) {
+      var p = k < cur ? 1 : (k > cur ? 0 : Math.min(t / DUR[cur], 1));
+      segs[k].style.setProperty('--p', p);
+    }
+  }
+  function countUp() {
+    var id = ++countId;
+    if (reduce) { big.textContent = '15'; return; }
+    var t0 = performance.now();
+    (function step(now) {
+      if (id !== countId) return;
+      var p = Math.min((now - t0) / 1100, 1);
+      big.textContent = Math.round(15 * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function go(i) {
+    cur = Math.max(0, Math.min(i, N - 1));
+    t = 0;
+    scenes.forEach(function (s) { s.classList.remove('on'); });
+    void stage.offsetWidth;
+    scenes[cur].classList.add('on');
+    if (cur === 0) countUp();
+    nowEl.innerHTML = '<b>' + (cur + 1) + ' / ' + N + '</b> · ' + LABELS[cur];
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === N - 1;
+    prevBtn.style.opacity = prevBtn.disabled ? .4 : 1;
+    nextBtn.style.opacity = nextBtn.disabled ? .4 : 1;
+    setSegs();
+    setPlayUI();
+  }
+
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    if (!playing) { last = ts; return; }
+    var dt = Math.min(ts - last, 100);
+    last = ts;
+    t += dt;
+    if (t >= DUR[cur]) {
+      if (cur < N - 1) { go(cur + 1); return; }
+      t = DUR[cur]; playing = false; setPlayUI();
+    }
+    setSegs();
+  }
+
+  function toggle() {
+    if (atEnd()) { go(0); playing = true; setPlayUI(); return; }
+    playing = !playing;
+    setPlayUI();
+  }
+
+  playBtn.addEventListener('click', toggle);
+  prevBtn.addEventListener('click', function () { go(cur - 1); });
+  nextBtn.addEventListener('click', function () { go(cur + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (modal && !modal.hidden) {
+      if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+      else if (e.key === 'Tab') {
+        var f = modal.querySelectorAll('button, a[href]');
+        if (f.length) {
+          var a = document.activeElement, first = f[0], lastEl = f[f.length - 1];
+          if (e.shiftKey && (a === first || !modal.contains(a))) { e.preventDefault(); lastEl.focus(); }
+          else if (!e.shiftKey && (a === lastEl || !modal.contains(a))) { e.preventDefault(); first.focus(); }
+        }
+      }
+      return;
+    }
+    // jangan ambil alih tombol saat mengetik atau memakai menu situs
+    if (e.target.closest && e.target.closest('input, textarea, select, header, .lp-overlay, .kt-overlay, .popup-overlay')) return;
+    if (e.key === 'ArrowRight') { go(cur + 1); }
+    else if (e.key === 'ArrowLeft') { go(cur - 1); }
+    else if (e.key === ' ' && (e.target === document.body || e.target === stage)) { e.preventDefault(); toggle(); }
+  });
+
+  var copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', function () {
+    var done = function (msg) { copyBtn.textContent = msg; setTimeout(function () { copyBtn.textContent = 'Salin tautan'; }, 2200); };
+    var fallback = function () {
+      try {
+        var r = document.createRange(); r.selectNodeContents(document.getElementById('biolink'));
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      } catch (e) {}
+      done('Tekan Ctrl+C');
+    };
+    try {
+      navigator.clipboard.writeText(LINK).then(function () { done('Tersalin'); }, fallback);
+    } catch (e) { fallback(); }
+  });
+
+  /* ---------- Popup ilustrasi berkas ---------- */
+  var DETAIL = {
+    1: ['Serahkan hasil print tangkapan layar yang memperlihatkan foto pada biodata Satu Untan.'],
+    2: ['Serahkan hasil print tangkapan layar PISN pada aplikasi / Website Bioijazah.'],
+    3: ['Isi Form Biodata online dari akademik lewat tautan di bawah.'],
+    4: ['Serahkan tangkapan layar yang menunjukkan Form Biodata online dari akademik sudah selesai diisi.'],
+    5: ['Berkas berupa fotokopi 1 lembar Berita Acara Sidang Skripsi saja.'],
+    6: ['Surat keterangan bebas biaya kuliah / UKT harus sudah ditandatangani Wakil Dekan Bidang Keuangan dan Umum.'],
+    7: ['Surat pengantar penyerahan Skripsi / Tugas Akhir.'],
+    8: ['Bukti terbit jurnal harus sudah ditandatangani Wakil Dekan Bidang Akademik.'],
+    9: ['Program sarjana: fotokopi ijazah SMA.', 'Program pascasarjana: fotokopi ijazah S1.', 'Sudah dilegalisir, sebanyak 2 lembar.'],
+    10: ['Fotokopi KTP dengan pembesaran 200%, sebanyak 2 lembar.'],
+    11: ['Fotokopi Kartu Keluarga (KK) sebanyak 2 lembar.'],
+    12: ['Fotokopi surat cuti.', 'Hanya bagi mahasiswa yang mengambil cuti.'],
+    13: ['Isi surat pernyataan tentang pengambilan ijazah buat sendiri format sesuai contoh.', 'Gunakan materai 10.000.'],
+    14: ['Bukti pembayaran toga.'],
+    15: ['Bukti pembayaran wisuda.', 'Khusus untuk prodi S2.']
+  };
+
+  var modal = document.getElementById('modal');
+  var mCard = modal.querySelector('.modal-card');
+  var mClose = document.getElementById('mclose');
+  var lastFocus = null, resumeAfter = false;
+
+  function stepOf(no) {
+    for (var k = 0; k < STEPS.length; k++) {
+      for (var j = 0; j < STEPS[k].items.length; j++) {
+        if (STEPS[k].items[j].no === no) return { s: STEPS[k], it: STEPS[k].items[j] };
+      }
+    }
+    return null;
+  }
+  function openModal(no, trigger) {
+    var f = stepOf(no), d = DETAIL[no];
+    if (!f || !d || !FOTO[no]) return;
+    document.getElementById('mno').textContent = 'Berkas ' + pad(no) + ' · ' + f.s.tag;
+    document.getElementById('mtitle').textContent = f.it.t;
+    var src = DIR + FOTO[no];
+    document.getElementById('millu').innerHTML = '<a href="' + src + '" target="_blank" rel="noopener" aria-label="Buka gambar ukuran penuh">' +
+      '<img src="' + src + '" alt="Contoh berkas nomor ' + no + '"></a><span class="zoom">Ketuk gambar untuk memperbesar</span>';
+    var g = PANDUAN[no];
+    if (g) {
+      document.getElementById('millu').insertAdjacentHTML('afterbegin',
+        '<div class="guide"><p class="gj">' + g.judul + '</p><div class="gw"><div><a href="' + DIR + g.gambar + '" target="_blank" rel="noopener"><img src="' + DIR + g.gambar + '" alt="' + g.alt + '"></a><p class="gz">Ketuk gambar untuk memperbesar</p></div>' +
+        '<ul>' + g.poin.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul></div></div><p class="gj">Contoh tangkapan layar</p>');
+    }
+    var img = document.querySelector('#millu > a img');
+    img.onerror = function () { document.getElementById('millu').textContent = 'Gambar contoh belum bisa dimuat. Coba muat ulang halaman.'; };
+    var pts = d.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+    if (f.it.link) pts += '<li><a href="' + LINK + '" target="_blank" rel="noopener">' + LINK + '</a></li>';
+    document.getElementById('mpts').innerHTML = pts;
+    lastFocus = trigger || document.activeElement;
+    resumeAfter = playing; playing = false; setPlayUI();
+    modal.hidden = false;
+    mCard.scrollTop = 0;
+    mClose.focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    if (resumeAfter) playing = true;
+    resumeAfter = false;
+    setPlayUI();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  stage.addEventListener('click', function (e) {
+    var c = e.target.closest('.card.has-foto');
+    if (!c || e.target.closest('a')) return;
+    openModal(parseInt(c.getAttribute('data-no'), 10), c);
+  });
+  stage.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('has-foto')) {
+      e.preventDefault();
+      openModal(parseInt(e.target.getAttribute('data-no'), 10), e.target);
+    }
+  });
+  mClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+
+  go(0);
+  requestAnimationFrame(function (ts) { last = ts; requestAnimationFrame(frame); });
+})();
+</script>
+
+</body>
+</html>

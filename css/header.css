@@ -272,3 +272,10 @@ body { padding-top: 68px; }
   .logo-divider { display: none; }
   .logo-group img { height: 28px; }
 }
+
+/* Layar 1025–1100px: rapatkan nav agar 8 menu tetap muat */
+@media (min-width: 1025px) and (max-width: 1100px) {
+  .header-inner, header.scrolled .header-inner { padding: 0 14px; }
+  nav.main-nav a, nav.main-nav .nav-item,
+  header.scrolled nav.main-nav a, header.scrolled .nav-item { padding-left: 6px !important; padding-right: 6px !important; }
+}

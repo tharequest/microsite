@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 680" font-family="Arial, Helvetica, sans-serif">
+<rect width="590" height="680" fill="#fff"/>
+<g transform="translate(20,20)">
+<clipPath id="f"><rect width="400" height="600"/></clipPath>
+<g clip-path="url(#f)">
+<rect width="400" height="600" fill="#0a52d6"/>
+<path d="M18 600C24 505 70 462 150 444L200 470L250 444C330 462 376 505 382 600Z" fill="#171a24"/>
+<path d="M150 444L200 560L250 444L228 428H172Z" fill="#fff"/>
+<path d="M190 468H210L218 486L208 497L220 566L200 590L180 566L192 497L182 486Z" fill="#2b2f3d"/>
+<rect x="168" y="360" width="64" height="86" rx="26" fill="#d9a47e"/>
+<ellipse cx="103" cy="238" rx="13" ry="28" fill="#e3b08a"/><ellipse cx="297" cy="238" rx="13" ry="28" fill="#e3b08a"/>
+<path d="M105 205C105 120 142 92 200 92S295 120 295 205C295 262 286 318 260 352C240 380 220 400 200 400S160 380 140 352C114 318 105 262 105 205Z" fill="#edbd96"/>
+<path d="M103 215C88 112 135 66 205 68C278 70 312 120 297 215C286 178 280 160 268 144C228 166 165 168 130 148C116 166 110 186 103 215Z" fill="#241a16"/>
+<g stroke="#3a281f" stroke-width="6" fill="none" stroke-linecap="round"><path d="M135 180q22-10 44 0M221 180q22-10 44 0"/></g>
+<g fill="#241a16"><circle cx="157" cy="200" r="7"/><circle cx="243" cy="200" r="7"/></g>
+<path d="M192 292q8 9 16 0" stroke="#b37a58" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M172 342q28 16 56 0" stroke="#9c4f45" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g stroke="#fff" stroke-width="2" stroke-dasharray="9 7" opacity=".85"><path d="M133.3 0V600M266.7 0V600"/></g>
+<g stroke="#ffd23f" stroke-width="3" stroke-dasharray="11 6"><path d="M0 200H400M0 400H400"/></g>
+<path d="M176 300H224M200 276V324" stroke="#ff3b3b" stroke-width="4"/>
+</g></g>
+<g font-size="21" font-weight="700" fill="#14247f">
+<path d="M422 220H436M422 320H436M422 420H436" stroke="#14247f" stroke-width="3"/>
+<text x="442" y="219">Mata di</text><text x="442" y="243">garis atas</text>
+<text x="442" y="315">Hidung di</text><text x="442" y="339">tanda +</text>
+<text x="442" y="419">Dagu di</text><text x="442" y="443">garis bawah</text>
+<text x="220" y="658" text-anchor="middle">Ukuran 4 × 6 · latar biru</text>
+</g></svg>
