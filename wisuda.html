@@ -639,7 +639,8 @@ html[data-theme="merdeka"] .wsd { --w-soft: #fff6f6; --w-line: rgba(161, 13, 29,
 <script src="js/layanan-popup.js"></script>
 <script>
 (function () {
-  var LINK = '#'; // tautan biodata online dari akademik (link menyusul)
+  var LINK = 'https://s.id/BiodataTA2-2026-2027';
+  var AKTIF = false; // ganti true saat launching
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* Contoh berkas: nomor berkas -> gambar. Menambah contoh baru:
@@ -671,7 +672,7 @@ html[data-theme="merdeka"] .wsd { --w-soft: #fff6f6; --w-line: rgba(161, 13, 29,
     { tag: 'Data Mahasiswa', items: [
       { no: 1, t: 'Print tangkapan layar foto pada biodata Satu Untan', b: [['wajib', 'Foto wajib 4×6'], ['wajib', 'Latar biru']] },
       { no: 2, t: 'Print tangkapan layar PISN pada aplikasi Bioijazah' },
-      { no: 3, t: 'Isi Form Biodata online dari akademik (link menyusul)', link: false },
+      { no: 3, t: 'Isi Form Biodata online dari akademik (link menyusul)', link: AKTIF },
       { no: 4, t: 'Bukti tangkapan layar telah selesai mengisi Form Biodata online' }
     ]},
     { tag: 'Dokumen akademik', items: [
@@ -684,7 +685,7 @@ html[data-theme="merdeka"] .wsd { --w-soft: #fff6f6; --w-line: rgba(161, 13, 29,
       { no: 9, t: 'Fotokopi Ijazah SMA untuk program sarjana yang dilegalisir, atau ijazah S1 untuk program pascasarjana', b: [['plain', 'Dilegalisir'], ['copy', '2 lembar']] },
       { no: 10, t: 'Fotokopi KTP dengan pembesaran 200%', b: [['copy', '2 lembar']] },
       { no: 11, t: 'Fotokopi Kartu Keluarga (KK)', b: [['copy', '2 lembar']] },
-      { no: 12, t: 'Fotokopi surat cuti', b: [['cond', 'Hanya bagi yang mengambil cuti']] }
+      { no: 12, t: 'Fotokopi surat cuti (Bagi yang Pernah Cuti)', b: [['cond', 'Hanya bagi yang mengambil cuti']] }
     ]},
     { tag: 'Pernyataan dan pembayaran', items: [
       { no: 13, t: 'Surat pernyataan tentang pengambilan ijazah', b: [['plain', 'Buat sendiri format sesuai contoh'], ['stamp', 'Materai 10.000']] },
@@ -741,8 +742,7 @@ html[data-theme="merdeka"] .wsd { --w-soft: #fff6f6; --w-line: rgba(161, 13, 29,
       '<div class="endL"><div class="stamp">Lengkap</div>' + tally('t5') + '</div>' +
       '<div class="endR"><div><p class="eyebrow">Ringkasan</p>' +
       '<h2>Pendaftaran dan Penyerahan Berkas Wisuda Periode II T.A. 2026/2027</h2></div>' +
-      '<p class="lead">Isi Form Biodata online dari akademik di:</p>' +
-      '<a class="endlink" href="' + LINK + '" target="_blank" rel="noopener">' + LINK + '</a>' +
+      (AKTIF ? '<p class="lead">Isi Form Biodata online dari akademik di:</p><a class="endlink" href="' + LINK + '" target="_blank" rel="noopener">' + LINK + '</a>' : '<p class="lead">Link Form Biodata online dari akademik: menyusul.</p>') +
       '<ul class="notes">' + notes + '</ul></div></section>';
   }
 
