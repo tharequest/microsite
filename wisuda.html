@@ -479,9 +479,9 @@ html[data-theme="merdeka"] .wsd { --w-soft: #fff6f6; --w-line: rgba(161, 13, 29,
   </div>
 
   <div class="linkrow">
-    <span>Biodata online dari akademik:</span>
-    <a href="https://s.id/BiodataTA2-2026-2027" target="_blank" rel="noopener" id="biolink">https://s.id/BiodataTA2-2026-2027</a>
-    <button class="copy" id="copy" type="button">Salin tautan</button>
+    <span>Biodata online dari akademik: link menyusul</span>
+    <!-- <a href="https://s.id/BiodataTA2-2026-2027" target="_blank" rel="noopener" id="biolink">https://s.id/BiodataTA2-2026-2027</a> -->
+    <button class="copy" id="copy" type="button" hidden>Salin tautan</button> // kalo udah buka nnti di munculkan hapus hidden nya
   </div>
   <p class="tip">Klik atau ketuk kartu bertanda “Lihat contoh” untuk melihat contoh berkasnya.</p>
   <p class="hint">Spasi untuk putar atau jeda. Panah kiri dan kanan untuk pindah adegan.</p>
@@ -660,18 +660,18 @@ html[data-theme="merdeka"] .wsd { --w-soft: #fff6f6; --w-line: rgba(161, 13, 29,
   var PANDUAN = {
     1: {
       judul: 'Standar foto ijazah (wajib)',
-      gambar: 'panduan-foto.webp',
-      alt: 'Contoh foto benar: jas, latar biru, ukuran 4x6. Contoh salah: jilbab atau baju putih, foto tidak formal, tidak berwarna, bahu, kacamata dan tindik, perempuan memakai dasi',
-      poin: ['Ukuran <b>4 × 6</b> (rasio 2:3)', 'Latar belakang <b>biru</b>', 'Resolusi <b>300 dpi</b>, minimal <b>450 × 660 px</b>',
-             'Foto formal, wajah terlihat jelas, tidak memakai kacamata atau tindik', 'Perempuan boleh memakai jilbab, tidak boleh memakai dasi']
+      gambar: 'panduan-foto.svg',
+      alt: 'Benar jika: ukuran 4x6, 300 dpi, latar biru, foto formal menghadap depan tanpa kacamata, perempuan tanpa dasi. Salah jika: latar merah, ukuran tidak standar, kacamata, tindik, sisi lengan nampak warna latar, perempuan memakai dasi, ada watermark atau logo.',
+      poin: ['Ukuran <b>4 × 6</b> (rasio 2:3)', 'Latar belakang <b>biru</b>', 'Resolusi <b>300 dpi</b>, minimal <b>450 × 660 px</b>',]
+            //  '<b>Mata</b> sejajar garis atas', '<b>Dagu</b> sejajar garis bawah', 'Tengah foto (tanda +) tepat di tengah <b>hidung</b>']
     }
   };
 
   var STEPS = [
-    { tag: 'Data online', items: [
+    { tag: 'Data Mahasiswa', items: [
       { no: 1, t: 'Print tangkapan layar foto pada biodata Satu Untan', b: [['wajib', 'Foto wajib 4×6'], ['wajib', 'Latar biru']] },
       { no: 2, t: 'Print tangkapan layar PISN pada aplikasi Bioijazah' },
-      { no: 3, t: 'Isi Form Biodata online dari akademik', link: true },
+      { no: 3, t: 'Isi Form Biodata online dari akademik (link menyusul)', link: false },//nanti ganti true kalo udah buka
       { no: 4, t: 'Bukti tangkapan layar telah selesai mengisi Form Biodata online' }
     ]},
     { tag: 'Dokumen akademik', items: [
@@ -681,7 +681,7 @@ html[data-theme="merdeka"] .wsd { --w-soft: #fff6f6; --w-line: rgba(161, 13, 29,
       { no: 8, t: 'Bukti terbit jurnal', b: [['sign', 'Ditandatangani Wakil Dekan Bidang Akademik']] }
     ]},
     { tag: 'Fotokopi dan legalisir', items: [
-      { no: 9, t: 'Fotokopi ijazah SMA untuk program sarjana, atau ijazah S1 untuk program pascasarjana', b: [['plain', 'Dilegalisir'], ['copy', '2 lembar']] },
+      { no: 9, t: 'Fotokopi Ijazah SMA untuk program sarjana yang dilegalisir, atau ijazah S1 untuk program pascasarjana', b: [['plain', 'Dilegalisir'], ['copy', '2 lembar']] },
       { no: 10, t: 'Fotokopi KTP dengan pembesaran 200%', b: [['copy', '2 lembar']] },
       { no: 11, t: 'Fotokopi Kartu Keluarga (KK)', b: [['copy', '2 lembar']] },
       { no: 12, t: 'Fotokopi surat cuti', b: [['cond', 'Hanya bagi yang mengambil cuti']] }
@@ -693,7 +693,7 @@ html[data-theme="merdeka"] .wsd { --w-soft: #fff6f6; --w-line: rgba(161, 13, 29,
     ]}
   ];
   var NOTES = [
-    ['No. 9', 'Ijazah SMA untuk sarjana, ijazah S1 untuk pascasarjana'],
+    ['No. 9', 'Fotocopy Legalisir Ijazah SMA untuk sarjana, ijazah S1 untuk pascasarjana'],
     ['No. 12', 'Surat cuti hanya bagi mahasiswa yang mengambil cuti'],
     ['No. 13', 'Surat pernyataan bermaterai 10.000'],
     ['No. 15', 'Bukti pembayaran wisuda khusus prodi S2']
