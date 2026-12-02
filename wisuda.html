@@ -671,7 +671,7 @@ html[data-theme="merdeka"] .wsd { --w-soft: #fff6f6; --w-line: rgba(161, 13, 29,
     { tag: 'Data Mahasiswa', items: [
       { no: 1, t: 'Print tangkapan layar foto pada biodata Satu Untan', b: [['wajib', 'Foto wajib 4×6'], ['wajib', 'Latar biru']] },
       { no: 2, t: 'Print tangkapan layar PISN pada aplikasi Bioijazah' },
-      { no: 3, t: 'Isi Form Biodata online dari akademik (link menyusul)', link: false },//nanti ganti true kalo udah buka
+      { no: 3, t: 'Isi Form Biodata online dari akademik (link menyusul)', link: false },
       { no: 4, t: 'Bukti tangkapan layar telah selesai mengisi Form Biodata online' }
     ]},
     { tag: 'Dokumen akademik', items: [
@@ -916,15 +916,16 @@ html[data-theme="merdeka"] .wsd { --w-soft: #fff6f6; --w-line: rgba(161, 13, 29,
     document.getElementById('mno').textContent = 'Berkas ' + pad(no) + ' · ' + f.s.tag;
     document.getElementById('mtitle').textContent = f.it.t;
     var src = DIR + FOTO[no];
-    document.getElementById('millu').innerHTML = '<a href="' + src + '" target="_blank" rel="noopener" aria-label="Buka gambar ukuran penuh">' +
-      '<img src="' + src + '" alt="Contoh berkas nomor ' + no + '"></a><span class="zoom">Ketuk gambar untuk memperbesar</span>';
+    // document.getElementById('millu').innerHTML = '<a href="' + src + '" target="_blank" rel="noopener" aria-label="Buka gambar ukuran penuh">' +
+    //   '<img src="' + src + '" alt="Contoh berkas nomor ' + no + '"></a><span class="zoom">Ketuk gambar untuk memperbesar</span>';
+    document.getElementById('millu').innerHTML = '<img src="' + src + '" alt="Contoh berkas nomor ' + no + '">';
     var g = PANDUAN[no];
     if (g) {
       document.getElementById('millu').insertAdjacentHTML('afterbegin',
-        '<div class="guide"><p class="gj">' + g.judul + '</p><div class="gw"><div><a href="' + DIR + g.gambar + '" target="_blank" rel="noopener"><img src="' + DIR + g.gambar + '" alt="' + g.alt + '"></a><p class="gz">Ketuk gambar untuk memperbesar</p></div>' +
+      '<div class="guide"><p class="gj">' + g.judul + '</p><div class="gw"><img src="' + DIR + g.gambar + '" alt="' + g.alt + '">' +
         '<ul>' + g.poin.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul></div></div><p class="gj">Contoh tangkapan layar</p>');
     }
-    var img = document.querySelector('#millu > a img');
+    var img = document.querySelector('#millu > img');
     img.onerror = function () { document.getElementById('millu').textContent = 'Gambar contoh belum bisa dimuat. Coba muat ulang halaman.'; };
     var pts = d.map(function (p) { return '<li>' + p + '</li>'; }).join('');
     if (f.it.link) pts += '<li><a href="' + LINK + '" target="_blank" rel="noopener">' + LINK + '</a></li>';
