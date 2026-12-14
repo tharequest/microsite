@@ -5,10 +5,10 @@
       "slider": 1,
       "tag": "Informasi",
       "title": "Info Wisuda",
-      "desc": "Berkas Kelengkapan Pendaftaran Wisuda Periode I T.A 2026/2027",
+      "desc": "Berkas Kelengkapan Pendaftaran Wisuda Periode II T.A 2026/2027",
       "imageUrl": "/api/get-file?path=assets/images/1776062272760-slide5.png",
       "popupType": "pdf",
-      "popupUrl": "/api/get-file?path=assets%2Fpdf%2F1789354614110-Syarat_Wisuda_periode_1.pdf",
+      "popupUrl": "/api/get-file?path=assets%2Fpdf%2F1797212458792-Pendaftaran_Wisuda_Periode_II_Tahun_Akademik_2026-2027_compressed.pdf",
       "popupLabel": "Info Wisuda",
       "hidden": false
     },
@@ -265,5 +265,5 @@
     "theme17Agustus": false,
     "merdekaColorTheme": false
   },
-  "updatedAt": "2026-12-10T07:40:15.439Z"
+  "updatedAt": "2026-12-14T01:41:12.488Z"
 }
