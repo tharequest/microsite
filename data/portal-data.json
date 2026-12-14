@@ -205,6 +205,13 @@
   ],
   "news": [
     {
+      "id": "n-1796888414588-kt3d",
+      "date": "10 des",
+      "text": "Edaran Surat Pernyataan PISN",
+      "link": "https://docs.google.com/document/d/1zgk8Fyxiyx7SILYuKEyreKAWSgL7VhxEIAhyVXITk9c/edit?usp=drive_link",
+      "pdfLink": ""
+    },
+    {
       "id": "n-1789354741984-nipn",
       "date": "14 sep",
       "text": "Wisuda Periode I T.A 2026/2027 Untan akan dilaksanakan pada  28 Okt dan/atau 29 okt 2026",
@@ -258,5 +265,5 @@
     "theme17Agustus": false,
     "merdekaColorTheme": false
   },
-  "updatedAt": "2026-09-14T03:02:28.636Z"
+  "updatedAt": "2026-12-10T07:40:15.439Z"
 }
